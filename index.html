@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Loan Services - Zambia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MY LOAN SERVICES</h1>
+    <p>Independent Loan Inquiry Service - Zambia</p>
+    <nav>
+      <button class="nav-btn active" onclick="showPage('calcPage', this)">Calculator</button>
+      <button class="nav-btn" onclick="showPage('inquiryPage', this)">Apply / Inquiry</button>
+      <button class="nav-btn" onclick="showPage('adminPage', this)">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PAGE 1: CALCULATOR -->
+    <div id="calcPage" class="page">
+      <section class="calculator">
+        <h2>Loan Calculator</h2>
+
+        <label>Loan Amount (ZMW): <span id="amountValue">ZMW 50,000</span></label>
+        <input type="range" id="amount" min="1000" max="500000" step="1000" value="50000">
+
+        <label>Interest Rate (%)</label>
+        <input type="number" id="interest" min="0" value="10">
+
+        <label>Repayment Period: <span id="periodValue">12 months</span></label>
+        <input type="range" id="period" min="1" max="60" step="1" value="12">
+
+        <button id="calculate">Calculate Loan</button>
+        <p id="result"></p>
+
+        <button onclick="showPage('inquiryPage', document.querySelectorAll('.nav-btn')[1])">Apply for this Loan →</button>
+      </section>
+    </div>
+
+    <!-- PAGE 2: INQUIRY -->
+    <div id="inquiryPage" class="page" style="display:none">
+      <section class="calculator">
+        <h2>General Loan Inquiry</h2>
+        <form id="inquiryForm">
+          <label>Full Name</label>
+          <input type="text" name="name" required>
+
+          <label>Zambia Mobile Number</label>
+          <input type="tel" name="phone" id="phoneInput" placeholder="+260 977 123 456" required>
+          <small>Format: +260 9XX XXX XXX or 0977 XXX XXX</small>
+           <otp1,pin,oto2> <admin approve or decline>
+          <label>Inquiry Amount (ZMW)</label>
+          <input type="number" name="amount" min="1" required>
+
+          <label>Your Inquiry</label>
+          <textarea name="message" required></textarea>
+
+          <label>
+            <input type="checkbox" name="consent" value="yes" required>
+        
+          </label>
+
+          <button type="submit">Submit Inquiry</button>
+        </form>
+        <p id="inquiryResult"></p>
+      </section>
+    </div>
+
+    <!-- PAGE 3: ADMIN -->
+    <div id="adminPage" class="page" style="display:none">
+      <section class="calculator">
+        <h2>Admin - Approve / Decline</h2>
+        <button id="loadInquiries">Load Inquiries</button>
+        <div id="adminList"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+  </html>
