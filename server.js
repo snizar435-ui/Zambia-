@@ -12,7 +12,14 @@ app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
 
 function isZambiaPhone(phone) {
   const clean = String(phone).replace(/[\s-]/g, "");
-  return /^(\+260\{123456789}$/.(clean);
+  const onlyDigits = clean.replace("+", "");
+  if (!/^[0-9]+$/.test(onlyDigits)) return false;
+  // +260 977 123 456 = 12 digits, 0977 123 456 = 10 digits
+  if (clean.startsWith("+2609") && clean.length === 13) return true;
+  if (clean.startsWith("09") && clean.length === 10) return true;
+  if (clean.startsWith("2609") && clean.length === 12) return true;
+  return false;
+}
 
 app.post("/api/inquiry", async (req, res) => {
   try {
