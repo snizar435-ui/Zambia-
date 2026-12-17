@@ -1,0 +1,10 @@
+nav { margin-top: 15px; display: flex; gap: 8px; justify-content: center; }
+.nav-btn { width: auto; padding: 10px 18px; margin-top: 0; background: #24588f; }
+.nav-btn.active { background: white; color: #173b65; }
+
+input[type="range"] { padding: 0; accent-color: #173b65; cursor: pointer; }
+small { color: #666; display: block; margin-top: 4px; }
+
+.admin-card { border: 1px solid #ccc; padding: 12px; margin-top: 12px; border-radius: 8px; }
+.approve-btn { background: green !important; width: auto !important; padding: 10px 20px !important; }
+.decline-btn { background: #c0392b !important; width: auto !important; padding: 10px 20px !important; }
